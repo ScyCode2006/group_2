@@ -1,60 +1,61 @@
 // lib/main.dart
+import 'package:group_2/Task3/Hamster.dart';
 
-// Base Animal class
-class Animal {
-  late String name;
-  late String breed;
-  late int age;
+import 'Cat.dart';
+import 'Dog.dart';
+import 'BaseClass.dart';
 
-  // Constructor to initialize the Animal object
-  Animal(this.name, this.breed, this.age);
+void main () {
+//contractor
+Dog myDog = Dog("Yuno", "Husky", 19);
 
-  // Method to display info about the Animal
-  void displayInfo() {
-    print("$name is a $breed breed and is $age years old (Cat).");
-  }
+//use encapsulated properties
+myDog.bark();
+print("Dog's name: ${myDog.name}");
+print("Dog's breed: ${myDog.breed}");
+print("Dog's age: ${myDog.age}");
+
+//update age using setter
+myDog.age = 5;
+myDog.bark();
+
+//invalid age
+myDog.age = -1;
+
+print("\n");
+
+//contractor
+Cat myCat = Cat("Arch", "Ginger", 10);
+
+//use encapsulated properties
+myCat.climb();
+print("Cat name: ${myCat.name}");
+print("Cat breed: ${myCat.breed}");
+print("Cat age: ${myCat.age}");
+
+//update age using setter
+myCat.age = 5;
+myCat.climb();
+
+//invalid age
+myCat.age = -1;
+
+print("\n");
+
+//contractor
+Hamster myHamster = Hamster("Mark", "Brown", 10);
+
+//use encapsulated properties
+myHamster.speak();
+print("Cat name: ${myHamster.name}");
+print("Cat breed: ${myHamster.breed}");
+print("Cat age: ${myHamster.age}");
+
+//update age using setter
+myHamster.age = 5;
+myHamster.speak();
+
+//invalid age
+myHamster.age = -1;
 }
 
-// Derived Class Dog
-class Dog extends Animal {
-  // Constructor to initialize the Animal object
-  Dog(String name, String breed, int age) : super(name, breed, age);
-
-  // Overriding the displayInfo method for Dog class
-  @override
-  void displayInfo() {
-    print("$name is a $breed breed and is $age years old (Dog).");
-  }
-}
-
-// Derived Class Chicken
-class Chicken extends Animal{
-   // Constructor to initialize the Animal object
-   Chicken(String name, String breed) : super(name,breed, 0);
-
-   // Overriding the displayInfo method for Dog class
-   @override
-  void displayInfo() {
-    print("$name is a $breed breed (Chicken).");
-    
-  }
-}
-
-// Entry point of the Dart program
-void main() {
-
-  // Creating an instance of Animal class
-  Animal myPet = Animal("Scy", "Ginger", 19);
-  // Output the pet's info
-  myPet.displayInfo();
-  
-  // Create an instance of Dog class
-  Dog myDog = Dog("Marky", "Husky", 20);
-  // Output the dog info using the overridden method
-  myDog.displayInfo();
-
-  // Create an instance of Dog class
-  Chicken myChicken = Chicken("Jeren", "Hen");
-  //output the chicken info using overridden method
-  myChicken.displayInfo();
-}
